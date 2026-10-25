@@ -1,0 +1,46 @@
+// CarMaxx — Prisma schema (SQLite)
+// Single-studio business: bookings + lightweight testimonial mirror.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+/// Customer booking requests created from the website form.
+model Booking {
+  id            String   @id @default(cuid())
+  /// Short human-friendly reference, e.g. CMX-2K7F3Q
+  ref           String   @unique
+  name          String
+  /// 10-digit Indian mobile or full international format
+  phone         String
+  carModel      String
+  carSize       String? // hatchback | sedan | suv | other
+  service       String
+  preferredDate String? // ISO date (yyyy-mm-dd)
+  preferredSlot String? // morning | afternoon | evening
+  message       String?
+  status        String   @default("PENDING") // PENDING | CONFIRMED | IN_PROGRESS | COMPLETED | CANCELLED
+  source        String   @default("website")
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@index([createdAt])
+  @@index([status])
+}
+
+/// Site-native testimonials (Google reviews are shown statically; these allow future additions).
+model Testimonial {
+  id        String   @id @default(cuid())
+  name      String
+  car       String
+  stars     Int
+  text      String
+  service   String?
+  featured  Boolean  @default(false)
+  createdAt DateTime @default(now())
+}

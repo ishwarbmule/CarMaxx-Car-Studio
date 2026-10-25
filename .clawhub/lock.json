@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "skills": {
+    "@othmanadi/planning-with-files": {
+      "version": "3.25.0",
+      "installedAt": 1792941257523,
+      "ownerHandle": "othmanadi"
+    },
+    "@thesethrose/marketing-mode": {
+      "version": "1.0.0",
+      "installedAt": 1792941270358,
+      "ownerHandle": "thesethrose"
+    },
+    "@halthelobster/proactive-agent": {
+      "version": "3.1.0",
+      "installedAt": 1792941275901,
+      "ownerHandle": "halthelobster"
+    },
+    "@nextfrontierbuilds/elite-longterm-memory": {
+      "version": "1.2.3",
+      "installedAt": 1792941280976,
+      "ownerHandle": "nextfrontierbuilds"
+    },
+    "@xobi667/ui-ux-pro-max": {
+      "version": "0.1.0",
+      "installedAt": 1792941290203,
+      "ownerHandle": "xobi667"
+    },
+    "@ivangdavila/code": {
+      "version": "1.0.4",
+      "installedAt": 1792941295464,
+      "ownerHandle": "ivangdavila"
+    },
+    "@mpociot/superdesign": {
+      "version": "1.0.0",
+      "installedAt": 1792941299747,
+      "ownerHandle": "mpociot"
+    },
+    "@michaelmonetized/frontend-design-3": {
+      "version": "0.1.0",
+      "installedAt": 1792941312242,
+      "ownerHandle": "michaelmonetized"
+    },
+    "@jk-0001/copywriting": {
+      "version": "0.1.0",
+      "installedAt": 1792941315673,
+      "ownerHandle": "jk-0001"
+    },
+    "@pskoett/self-improving-agent": {
+      "version": "4.0.5",
+      "installedAt": 1792941322122,
+      "ownerHandle": "pskoett"
+    },
+    "@panniantong/agent-reach": {
+      "version": "1.1.0",
+      "installedAt": 1792941326832,
+      "ownerHandle": "panniantong"
+    },
+    "@maryambahri/impeccable-uxui": {
+      "version": "1.0.0",
+      "installedAt": 1792941422098,
+      "ownerHandle": "maryambahri"
+    },
+    "@ivangdavila/monitor": {
+      "version": "1.0.2",
+      "installedAt": 1792941429074,
+      "ownerHandle": "ivangdavila"
+    }
+  }
+}
