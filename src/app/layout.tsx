@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Space_Grotesk, Inter } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
+import { SmoothScroll } from "@/components/carmaxx/smooth-scroll";
 import { SITE, FAQS } from "@/lib/site";
 
 const inter = Inter({
@@ -171,6 +172,7 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
         />
+        <SmoothScroll />
         {children}
         <Toaster />
       </body>

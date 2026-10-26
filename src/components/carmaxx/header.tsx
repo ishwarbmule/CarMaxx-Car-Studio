@@ -61,8 +61,16 @@ export function Header() {
 
   useEffect(() => {
     document.body.style.overflow = menuOpen ? "hidden" : "";
+    // Lenis scrolls the window, so body overflow alone can't hold it —
+    // stop the smooth-scroll engine while the menu drawer is open.
+    if (menuOpen) {
+      window.__lenis?.stop();
+    } else {
+      window.__lenis?.start();
+    }
     return () => {
       document.body.style.overflow = "";
+      window.__lenis?.start();
     };
   }, [menuOpen]);
 

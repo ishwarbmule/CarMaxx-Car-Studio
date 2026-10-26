@@ -154,32 +154,8 @@ export function WhyCarmaxx() {
           description="Your car's paint is its most valuable — and most abused — asset. Stone chips, sun, birds, careless washes. Here's the armour we build around it, and why it outlasts everything cheaper."
         />
 
-        {/* Pillars + studio photo bento */}
-        <div className="mt-14 grid gap-5 lg:grid-cols-3">
-          <Reveal className="lg:row-span-2">
-            <figure className="gloss-hover group relative h-full min-h-[480px] overflow-hidden rounded-3xl border border-white/5">
-              <Image
-                src="/brand/gmaps-cover.jpg"
-                alt="CarMaxx Car Detailing Studio storefront at night with illuminated GARWARE PPF Application Studio and CARMAXX signage on Ausa-Latur Road, Latur"
-                fill
-                sizes="(max-width: 1024px) 100vw, 33vw"
-                className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-black/10" />
-              <figcaption className="absolute inset-x-0 bottom-0 p-6">
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-black/50 px-3 py-1 text-[11px] font-bold uppercase tracking-widest text-white backdrop-blur-md">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#FF3131]" /> Our Studio · Ausa–Latur Rd
-                </span>
-                <p className="font-display mt-3 text-xl font-bold text-white">
-                  The studio behind your car&apos;s shine
-                </p>
-                <p className="mt-1 text-[13px] text-white/70">
-                  Walk in for a free paint inspection — see the films, coatings and booth yourself.
-                </p>
-              </figcaption>
-            </figure>
-          </Reveal>
-
+        {/* Six pillars — even 3×2 grid */}
+        <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           <StaggerGroup className="contents" stagger={0.07}>
             {pillars.map((p, i) => (
               <StaggerItem key={p.title}>

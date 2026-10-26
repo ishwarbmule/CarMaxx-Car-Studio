@@ -229,3 +229,21 @@ Work Log:
 
 Stage Summary:
 - COMPLETE: real logo integrated everywhere; Why CarMaxx fully optimized with content + real images; 4 content pages + 4 legal pages + admin panel live and verified; bookings → admin alarm + WhatsApp details E2E proven; all test data cleaned; lint + dev.log clean
+
+---
+Task ID: 15
+Agent: main-agent
+Task: (1) Remove the "Our Studio · Ausa–Latur Rd" card from Why CarMaxx and realign following content; (2) add buttery smooth scrolling to the whole website
+
+Work Log:
+- why-carmaxx.tsx: removed the lg:row-span-2 studio photo card (gmaps-cover.jpg + "Our Studio · Ausa–Latur Rd" badge + "The studio behind your car's shine" + free-inspection caption) entirely; pillar grid realigned from 3-col bento to clean even 3×2 grid (sm:grid-cols-2 lg:grid-cols-3) — 6 cards, uniform heights
+- Installed lenis@1.3.27; created src/components/carmaxx/smooth-scroll.tsx: Lenis init (duration 1.15, exponential ease-out, anchors:true, autoRaf:true), skips /admin routes (PWA stays native), skips prefers-reduced-motion users, exposes window.__lenis for overlay coordination
+- layout.tsx: mounted <SmoothScroll /> site-wide
+- globals.css: added official Lenis support classes (lenis/lenis-smooth/lenis-stopped/[data-lenis-prevent]); fixed double-counted anchor offset — kept scroll-padding-top: 96px, removed redundant [id] scroll-margin-top: 96px (Lenis reads both, would have landed 192px); gated native scroll-behavior:smooth behind prefers-reduced-motion: no-preference (fallback for no-Lenis + reduced-motion)
+- header.tsx: mobile menu drawer now calls window.__lenis.stop()/start() alongside body-overflow lock (body overflow alone can't hold window scroll under Lenis)
+- Intentionally omitted the .lenis iframe { pointer-events: none } rule so Google Maps embeds stay interactive (wheel events inside iframes never reach Lenis anyway)
+- bun run lint → clean; dev server verified healthy (200s, no compile errors; only pre-existing benign Framer Motion dev warning from untouched hero/process useScroll)
+- Browser verification (agent-browser): Lenis active on all 9 public pages, absent on /admin; wheel events glide with lerp inertia (0→897 samples); #booking anchor click glides exponentially to EXACT 96px below 72px fixed header; direct /#booking load lands at 96px; mobile menu freezes scroll (lenis-stopped) and resumes on close; pillar grid measured 3×2 uniform (384×305px cards) desktop, 1-col mobile; studio card text absent from DOM; booking E2E re-tested: form → POST /api/bookings 201 (ref CMX-76QEJK) → owner WhatsApp deep link with full details
+
+Stage Summary:
+- DONE: Why CarMaxx now a clean 6-card 3×2 grid (studio card removed as requested); whole public website scrolls with Lenis buttery smooth scrolling (wheel + anchors + cross-page hash all correct at 96px offset); admin PWA, maps and reduced-motion paths untouched by design

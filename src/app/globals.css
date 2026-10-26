@@ -105,11 +105,14 @@
     @apply border-border outline-ring/50;
   }
   html {
-    scroll-behavior: smooth;
     scroll-padding-top: 96px;
   }
-  [id] {
-    scroll-margin-top: 96px;
+  /* Native smooth anchor fallback — only when motion is welcome.
+     While Lenis runs it takes over via .lenis-smooth below. */
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
   }
   body {
     @apply bg-background text-foreground antialiased;
@@ -120,6 +123,25 @@
     color: #ffffff;
   }
 }
+
+/* ---------- Lenis smooth scrolling ---------- */
+/* Official support classes. While Lenis is active it adds .lenis to <html>
+   and takes over scrolling; native smooth is disabled to avoid conflict. */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+/* NOTE: the usual `.lenis iframe { pointer-events: none }` rule is
+   intentionally omitted so Google Maps embeds stay interactive. */
 
 /* ---------- Brand utilities ---------- */
 
