@@ -92,8 +92,8 @@ export const SERVICES: Service[] = [
     tagline: "Invisible armour for your paint",
     description:
       "Garware paint protection film — a self-healing, high-gloss thermoplastic urethane layer that shields your paint from stone chips, scratches, bird droppings and UV damage. Keep your car looking factory-fresh for years.",
-    image: "/images/service-ppf.jpg",
-    alt: "Garware PPF paint protection film installation on a car hood at CarMaxx Latur",
+    image: "/images/real/real-seltos-ppf.jpg",
+    alt: "Kia Seltos getting paint protection film at the CarMaxx studio in Latur — real job from our Instagram",
     priceFrom: "₹19,999",
     duration: "1–3 days",
     warranty: "Up to 10-yr Garware e-warranty",
@@ -112,8 +112,8 @@ export const SERVICES: Service[] = [
     tagline: "Liquid glass shine, locked in",
     description:
       "9H nano-ceramic coating bonds to your clear coat, creating a sacrificial glass layer with extreme gloss, hydrophobic water beading and effortless cleaning. Say goodbye to waxing forever.",
-    image: "/images/service-ceramic.jpg",
-    alt: "Ceramic coating water beading on deep blue car paint at CarMaxx detailing studio Latur",
+    image: "/images/real/real-bmw-gloss.jpg",
+    alt: "Glossy BMW finish after ceramic coating at CarMaxx detailing studio Latur — real photo from our Instagram",
     priceFrom: "₹9,999",
     duration: "1–2 days",
     warranty: "Up to 5-yr warranty",
@@ -131,8 +131,8 @@ export const SERVICES: Service[] = [
     tagline: "The deepest wet-look gloss",
     description:
       "The most advanced coating we offer — graphene-infused formulations deliver a deeper, wetter gloss, superior heat dissipation and slicker anti-static surface than standard ceramic. The flagship finish.",
-    image: "/images/service-graphene.jpg",
-    alt: "Graphene coating mirror gloss on black luxury car at CarMaxx Latur",
+    image: "/images/real/real-graphene-grandvitara.jpg",
+    alt: "Maruti Grand Vitara with graphene coating mirror gloss at CarMaxx Latur — real photo from our Instagram",
     priceFrom: "₹19,999",
     duration: "1–2 days",
     warranty: "Up to 5-yr warranty",
@@ -150,8 +150,8 @@ export const SERVICES: Service[] = [
     tagline: "Dents out, factory paint intact",
     description:
       "Paintless Dent Repair pulls those parking dents and hail marks out from behind the panel — no repainting, no colour-matching worries, no resale hit. Your original factory paint stays untouched.",
-    image: "/images/service-dent.jpg",
-    alt: "Paintless dent repair PDR specialist working on a car door panel at CarMaxx Latur",
+    image: "/images/real/real-dent-xuv.jpg",
+    alt: "Mahindra XUV dent repaired and repainted at CarMaxx Latur — real job photo from our Instagram",
     priceFrom: "₹1,499",
     duration: "2–6 hours",
     highlights: [
@@ -198,6 +198,131 @@ export const SERVICES: Service[] = [
     ],
   },
 ];
+
+/**
+ * REAL reels from @carmaxxofficial — pulled live from the business Instagram (Oct 2026).
+ * Post shortcodes, captions, posters and videos are the actual published media.
+ */
+export type Reel = {
+  id: string;
+  code: string; // Instagram post shortcode
+  title: string;
+  tag: string;
+  poster: string;
+  video: string;
+  url: string;
+};
+
+export const REELS: Reel[] = [
+  {
+    id: "garware-graphene",
+    code: "DeOIKN2hdEc",
+    title: "Premium Garware Graphene Coating on the Mahindra BE6",
+    tag: "Graphene",
+    poster: "/images/real/real-byd-studio.jpg",
+    video: "/videos/real/reel-garware-graphene.mp4",
+    url: "https://www.instagram.com/p/DeOIKN2hdEc/",
+  },
+  {
+    id: "dent-repair",
+    code: "DexsxAphdT2",
+    title: "From dents to a flawless finish — XUV denting & painting",
+    tag: "Denting",
+    poster: "/images/real/real-dent-poster.jpg",
+    video: "/videos/real/reel-dent-repair.mp4",
+    url: "https://www.instagram.com/p/DexsxAphdT2/",
+  },
+  {
+    id: "grand-vitara",
+    code: "DeqAvWeoLFv",
+    title: "Grand Vitara | Graphene Coating by CARMAXX",
+    tag: "Graphene",
+    poster: "/images/real/real-graphene-grandvitara.jpg",
+    video: "/videos/real/reel-graphene-grandvitara.mp4",
+    url: "https://www.instagram.com/p/DeqAvWeoLFv/",
+  },
+  {
+    id: "bmw",
+    code: "DeosA5YBiIq",
+    title: "German engineering. Pure BMW energy.",
+    tag: "Ceramic",
+    poster: "/images/real/real-bmw-gloss.jpg",
+    video: "/videos/real/reel-bmw.mp4",
+    url: "https://www.instagram.com/p/DeosA5YBiIq/",
+  },
+  {
+    id: "creta",
+    code: "DeUHtluBna7",
+    title: "Leveling up gloss & protection for this Hyundai Creta",
+    tag: "Ceramic",
+    poster: "/images/real/real-creta.jpg",
+    video: "/videos/real/reel-creta-gloss.mp4",
+    url: "https://www.instagram.com/p/DeUHtluBna7/",
+  },
+  {
+    id: "interior",
+    code: "DeiQlSQBqjr",
+    title: "Deep interior scrubbing to a mirror-like finish",
+    tag: "Interior",
+    poster: "/images/real/real-interior-brush.jpg",
+    video: "/videos/real/reel-interior.mp4",
+    url: "https://www.instagram.com/p/DeiQlSQBqjr/",
+  },
+  {
+    id: "seltos",
+    code: "DeTIbBqhSLb",
+    title: "Gloss Beyond Limits — locking in next-level protection",
+    tag: "PPF",
+    poster: "/images/real/real-seltos-ppf.jpg",
+    video: "/videos/real/reel-seltos-protection.mp4",
+    url: "https://www.instagram.com/p/DeTIbBqhSLb/",
+  },
+  {
+    id: "showcase",
+    code: "DesjKAPBPmd",
+    title: "Raw attitude. Timeless design. Wait for the end.",
+    tag: "Showcase",
+    poster: "/images/real/real-moto.jpg",
+    video: "/videos/real/reel-showcase.mp4",
+    url: "https://www.instagram.com/p/DesjKAPBPmd/",
+  },
+  {
+    id: "review-fortuner",
+    code: "Dek0vMCBQ-0",
+    title: "Real customers. Real experiences. The CarMaxx difference.",
+    tag: "Review",
+    poster: "/images/real/real-fortuner-review.jpg",
+    video: "/videos/real/reel-customer-review.mp4",
+    url: "https://www.instagram.com/p/Dek0vMCBQ-0/",
+  },
+  {
+    id: "review-jeep",
+    code: "DeRqJZjBfiU",
+    title: "Nothing beats a happy customer — hear it from them",
+    tag: "Review",
+    poster: "/images/real/real-jeep-review.jpg",
+    video: "/videos/real/reel-happy-customer.mp4",
+    url: "https://www.instagram.com/p/DeRqJZjBfiU/",
+  },
+  {
+    id: "dussehra",
+    code: "Derrwc7J_uF",
+    title: "This Dussehra, let your car shine brighter than ever",
+    tag: "Offer",
+    poster: "/images/real/real-dussehra.jpg",
+    video: "/videos/real/reel-dussehra.mp4",
+    url: "https://www.instagram.com/p/Derrwc7J_uF/",
+  },
+  {
+    id: "brand",
+    code: "DbgDg0sht4R",
+    title: "Knock knock — it's CarMaxx!",
+    tag: "Studio",
+    poster: "/images/real/real-brand.jpg",
+    video: "/videos/real/reel-brand.mp4",
+    url: "https://www.instagram.com/p/DbgDg0sht4R/",
+  },
+] as const;
 
 /** Package tiers for transparent pricing. */
 export const PACKAGES = [

@@ -135,7 +135,7 @@ export function SectionHeading({
   align = "center",
   className,
 }: {
-  eyebrow: string;
+  eyebrow: ReactNode;
   title: ReactNode;
   description?: string;
   align?: "center" | "left";

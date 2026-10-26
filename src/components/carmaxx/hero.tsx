@@ -30,9 +30,9 @@ export function Hero() {
           loop
           playsInline
           preload="metadata"
-          poster="/images/hero-car.jpg"
+          poster="/images/real/hero-poster.jpg"
         >
-          <source src="/videos/hero-loop.mp4" type="video/mp4" />
+          <source src="/videos/real/hero-graphene.mp4" type="video/mp4" />
         </video>
         {/* Cinematic overlays */}
         <div className="absolute inset-0 bg-gradient-to-b from-[#05060A]/80 via-[#05060A]/45 to-[#05060A]" />

@@ -1,9 +1,14 @@
 "use client";
 
-import { Quote, Star } from "lucide-react";
+import Image from "next/image";
+import { useEffect, useRef, useState } from "react";
+import { ArrowUpRight, Instagram, Play, Quote, Star, X } from "lucide-react";
 import { Reveal, SectionHeading } from "./reveal";
-import { REVIEWS, SITE } from "@/lib/site";
+import { REELS, REVIEWS, SITE } from "@/lib/site";
 import { cn } from "@/lib/utils";
+
+/** The two real customer-testimonial reels from @carmaxxofficial. */
+const VIDEO_REVIEWS = [REELS.find((r) => r.id === "review-fortuner")!, REELS.find((r) => r.id === "review-jeep")!];
 
 function Stars({ n }: { n: number }) {
   return (
@@ -15,6 +20,86 @@ function Stars({ n }: { n: number }) {
         />
       ))}
     </span>
+  );
+}
+
+/** Click-to-play card for a real customer video review from Instagram. */
+function VideoReviewCard({ reel }: { reel: (typeof VIDEO_REVIEWS)[number] }) {
+  const [playing, setPlaying] = useState(false);
+  const vidRef = useRef<HTMLVideoElement>(null);
+
+  // Start playback on mount (click = user activation; controls are the fallback).
+  useEffect(() => {
+    vidRef.current?.play().catch(() => {});
+  }, [playing]);
+
+  return (
+    <figure className="gloss-hover group relative aspect-[4/5] overflow-hidden rounded-3xl border border-white/8 shadow-[0_20px_60px_rgba(0,0,0,0.45)]">
+      {playing ? (
+        <>
+          <video
+            ref={vidRef}
+            className="absolute inset-0 h-full w-full bg-black object-cover"
+            controls
+            autoPlay
+            playsInline
+            preload="none"
+            poster={reel.poster}
+            onEnded={() => setPlaying(false)}
+            aria-label={`Playing video review: ${reel.title}`}
+          >
+            <source src={reel.video} type="video/mp4" />
+          </video>
+          <button
+            type="button"
+            onClick={() => setPlaying(false)}
+            aria-label="Close video review"
+            className="absolute right-3 top-3 z-20 flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-black/70 text-white backdrop-blur-md transition-colors hover:bg-black"
+          >
+            <X className="h-4 w-4" />
+          </button>
+        </>
+      ) : (
+        <>
+          <Image
+            src={reel.poster}
+            alt={`${reel.title} — real customer video review from CarMaxx Instagram`}
+            fill
+            sizes="(max-width: 640px) 100vw, 50vw"
+            className="object-cover transition-transform duration-700 group-hover:scale-[1.05]"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/10 to-black/25" />
+          <span className="absolute left-3 top-3 flex items-center gap-1.5 rounded-full border border-gold/40 bg-gold/15 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.2em] text-gold backdrop-blur-md">
+            <Instagram className="h-3 w-3" aria-hidden="true" /> Video review
+          </span>
+          <a
+            href={reel.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Open this video review on Instagram"
+            className="absolute right-3 top-3 z-10 flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-black/55 text-white backdrop-blur-md transition-colors hover:bg-black"
+          >
+            <ArrowUpRight className="h-4 w-4" />
+          </a>
+          <button
+            type="button"
+            onClick={() => setPlaying(true)}
+            aria-label={`Play video review: ${reel.title}`}
+            className="absolute inset-0 z-10 flex items-center justify-center"
+          >
+            <span className="flex h-16 w-16 items-center justify-center rounded-full border border-white/25 bg-white/10 backdrop-blur-md transition-all duration-300 group-hover:scale-110 group-hover:border-gold/60 group-hover:bg-gold/25 group-hover:shadow-[0_0_44px_rgba(255,190,60,0.4)]">
+              <Play className="ml-0.5 h-5 w-5 fill-white text-white" />
+            </span>
+          </button>
+          <figcaption className="absolute inset-x-0 bottom-0 p-4">
+            <p className="line-clamp-2 text-[13px] font-semibold leading-snug text-white">{reel.title}</p>
+            <p className="mt-1 text-[10px] font-medium uppercase tracking-[0.18em] text-white/55">
+              Filmed at CarMaxx Latur
+            </p>
+          </figcaption>
+        </>
+      )}
+    </figure>
   );
 }
 
@@ -32,11 +117,20 @@ export function Reviews() {
               What Latur&apos;s car owners <span className="text-brand-gradient">say about us</span>
             </>
           }
-          description="Voices from the driveways of Latur — representative of our 4.7★ Google rating. Read the verified listing reviews via the button below."
+          description="Real video reviews from the studio floor, plus voices from the driveways of Latur — representative of our 4.7★ Google rating. Read the verified listing reviews via the button below."
         />
 
+        {/* REAL video reviews — actual reels from Instagram */}
+        <Reveal className="mx-auto mt-14 max-w-2xl">
+          <div className="grid gap-6 sm:grid-cols-2">
+            {VIDEO_REVIEWS.map((r) => (
+              <VideoReviewCard key={r.id} reel={r} />
+            ))}
+          </div>
+        </Reveal>
+
         {/* Marquee rows — reverse directions */}
-        <div className="marquee-paused relative mt-14 space-y-5 overflow-hidden [mask-image:linear-gradient(90deg,transparent,black_8%,black_92%,transparent)]">
+        <div className="marquee-paused relative mt-10 space-y-5 overflow-hidden [mask-image:linear-gradient(90deg,transparent,black_8%,black_92%,transparent)]">
           <div className="animate-marquee flex w-max gap-5 pr-5" style={{ "--marquee-duration": "48s" } as React.CSSProperties}>
             {[...row1, ...row1, ...row1].map((r, i) => (
               <ReviewCard key={`r1-${i}`} name={r.name} car={r.car} stars={r.stars} text={r.text} service={r.service} />

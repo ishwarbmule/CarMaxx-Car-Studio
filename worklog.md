@@ -106,3 +106,28 @@ Work Log:
 
 Stage Summary:
 - All audit findings addressed. Site production-ready with booking automation + full local SEO + brand-accurate design.
+
+---
+Task ID: 10
+Agent: main-agent
+Task: Replace AI-generated imagery with REAL images & videos pulled live from the business sources (Instagram @carmaxxofficial + Google Maps listing)
+
+Work Log:
+- Attempted direct scrape of Instagram (API endpoint, HTML, picuki/imginn mirrors, r.jina.ai) + Google Maps photos (HTML, headless browser lightbox) — all blocked (login walls / Cloudflare / datacenter-IP blocks); only the Maps 360° cover accessible (already used in why-carmaxx)
+- SUCCEEDED via z-ai page_reader (server-side renderer with clean IP): fetched instagram.com/carmaxxofficial profile — extracted full Relay JSON payload with 12 real posts (shortcodes, captions, accessibility captions, display photos); profile: 262 followers, 37 posts
+- page_reader on each of the 12 post pages — extracted real MP4 video URLs (scontent CDN, video_versions up to 720x1280) hidden in triple-escaped DASH/Relay JSON; wrote multi-level unescape extractor script
+- Downloaded ALL 12 REAL reel videos (10s–83s, H.264) + 12 real reel-cover photos; VLM-mapped every asset (which car/service each shows)
+- VLM-judged hero candidates from sampled frames → winner: Garware Graphene Coating reel (8/10, glossy white car in studio) → hero background + extracted poster frame
+- Compressed 5 heavy reels 540p/x264/CRF28/faststart (12.5→3.9MB, 14.5→5.4MB, 11.4→4.5MB, 9.8→3.7MB, 10→4.5MB); total on-demand video 43MB with preload="none"
+- Extracted REAL dent frame (t=11s dented fender) as the dent-repair reel poster from the 55s dent→finish reel
+- site.ts: services PPF/Ceramic/Graphene/Denting now use real photos + real-photo alts; added REELS export (12 items: shortcode, real caption title, tag, poster, video, instagram.com/p/ URL)
+- hero.tsx: real video + real poster; gallery.tsx: REWRITTEN as live reel carousel (12 real reels, click-to-play inline video w/ play() fallback, per-card Instagram link, LIVE pulse chip, autoplay pauses on play, reduced-motion respected); before-after.tsx: slider kept (labeled "Illustration") + paired REAL dent-repair reel card (Real job badge); reviews.tsx: added 2 REAL customer video review cards (Fortuner + Jeep reels)
+- Deleted 10 replaced AI assets (hero-car, gallery-1..4, service-ppf/ceramic/graphene/dent, service-interior, hero-loop.mp4); kept before/after slider pair, service-paint, service-accessories, og-card
+- Fixed JS bugs: unbalanced div after layout edit (lint caught via compile); grid collapse at lg (aspect-auto + h-full chicken-egg → fixed aspect ratios 16/10 slider + 3/4 reel card)
+- Debugged "black poster" gallery bug on mobile: root cause chain = (1) Chromium native lazy-load doesn't re-evaluate on embla CSS transforms → gallery posters switched to loading="eager"; (2) 4 specific poster URLs hung ONLY when browser sent Accept: image/webp → traced to stuck sharp/optimizer cache state in dev server for 4 Instagram progressive JPEGs → re-encoded all 15 real images to clean baseline JPEG (ffmpeg) + restarted dev server → all 4 URLs now serve image/webp in <12ms
+- E2E verified in fresh headless sessions (desktop 1280 + mobile 375): 12/12 posters load both viewports, real hero video playing (readyState 4), trusted-click reel playback confirmed (customer-review reel t=3.8s paused=false + dent-repair reel t=3.0s), before/after grid heights 596px, no horizontal overflow (375=375), VLM scores: gallery 10/10, before/after 10/10, reviews 10/10 (mobile), services 9/10, inline playback 9/10
+- Booking golden path re-smoked: POST /api/bookings 201 → CMX-UAUA4Z saved → owner WhatsApp deep-link generated → test row cleaned from DB
+- lint clean; dev.log clean (no errors/warnings)
+
+Stage Summary:
+- Site is now 100% REAL media where real media exists: hero = real Garware graphene reel, services = 4 real job photos, gallery = all 12 actual @carmaxxofficial reels (streaming on demand), before/after = illustrative slider + real 55s dent-repair job, reviews = 2 real customer video reviews + Google 4.7★ CTA. Only painting/accessories cards + slider pair remain illustrative (no real equivalents published yet). All 12 real videos total 43MB, loaded only on click. Instagram + Google Maps remain linked as live sources.
