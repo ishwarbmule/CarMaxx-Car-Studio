@@ -50,5 +50,24 @@ export function SmoothScroll() {
     };
   }, [isAdmin]);
 
+  /**
+   * Every page starts from the top. Lenis keeps its momentum across
+   * client-side navigations and would otherwise drag the previous page's
+   * scroll position onto the newly opened page (reproduced: mid-glide
+   * navigation landed the /about page at 1200px).
+   * Hash navigations (e.g. /about → /#booking) only drop the stale
+   * momentum — the router + browser handle landing on the hash target.
+   */
+  useEffect(() => {
+    if (isAdmin) return;
+    const lenis = window.__lenis;
+    if (!lenis) return;
+    if (window.location.hash) {
+      lenis.reset();
+    } else {
+      lenis.scrollTo(0, { immediate: true });
+    }
+  }, [pathname, isAdmin]);
+
   return null;
 }

@@ -247,3 +247,20 @@ Work Log:
 
 Stage Summary:
 - DONE: Why CarMaxx now a clean 6-card 3×2 grid (studio card removed as requested); whole public website scrolls with Lenis buttery smooth scrolling (wheel + anchors + cross-page hash all correct at 96px offset); admin PWA, maps and reduced-motion paths untouched by design
+
+---
+Task ID: 16
+Agent: main-agent
+Task: (1) Why CarMaxx: empty space after section heading — pillars invisible, fix and display properly; (2) make every page start from the top when navigating to another page
+
+Work Log:
+- Diagnosed invisible pillars in browser: all 6 cards at computed opacity 0 — they held layout space (305px tall) but rendered nothing (user saw heading → big empty gap → proof shots)
+- Root cause: StaggerGroup had className="contents" (display:contents generates no box) so Framer Motion's whileInView IntersectionObserver could never intersect it → "show" variant never fired → StaggerItems stayed at opacity 0. Bug pre-dated the card removal; only occurrence in codebase (grep-verified)
+- Fixed why-carmaxx.tsx: grid classes (mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3) moved ONTO the StaggerGroup box itself (mirrors the working proof-strip pattern); StaggerItems get h-full for equal card heights
+- Diagnosed navigation scroll bug: reproduced mid-glide client-side navigation (services scrolled to 1200 → click /about) landing /about at scrollY 1200 — Lenis momentum carries across route changes and fights Next's scroll-to-top
+- Fixed smooth-scroll.tsx: added pathname-change effect — no-hash navigations force lenis.scrollTo(0, { immediate: true }); hash navigations (/#booking) call lenis.reset() to drop stale momentum and let the router land on the target
+- Bonus: added priority={i === 0} to the PPF service image on /services (Next flagged it as LCP)
+- bun run lint → clean; browser-verified: 6/6 pillars visible (stagger reveal fires), 3×2 uniform grid, no mobile overflow, mid-glide nav → /about lands at 0, reload settles at 0, /about → /#booking lands at exactly 96px mid-glide, anchor glide [5345→8572→11709→13224→13494→13507] intact, no console/page errors
+
+Stage Summary:
+- DONE: Why CarMaxx empty space resolved — the 6 pillar cards (Garware-Authorized Studio, Digital e-Warranty, Transparent Pricing, Studio-Grade Environment, Trained Technicians, 4.7★ Customer Trust) now stagger-reveal visibly between the heading and the proof shots; all page navigations now start at the top (hash links still land precisely on their targets)

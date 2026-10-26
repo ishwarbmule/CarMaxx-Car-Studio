@@ -154,37 +154,38 @@ export function WhyCarmaxx() {
           description="Your car's paint is its most valuable — and most abused — asset. Stone chips, sun, birds, careless washes. Here's the armour we build around it, and why it outlasts everything cheaper."
         />
 
-        {/* Six pillars — even 3×2 grid */}
-        <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          <StaggerGroup className="contents" stagger={0.07}>
-            {pillars.map((p, i) => (
-              <StaggerItem key={p.title}>
-                <div className="gloss-hover group h-full rounded-3xl border border-white/5 bg-white/[0.03] p-6 transition-all duration-500 hover:-translate-y-1 hover:border-brand/25 sm:p-7">
-                  <div className="flex items-center gap-3.5">
-                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-white/10 bg-white/5 transition-colors group-hover:border-brand/40">
-                      <p.icon className={`h-5 w-5 ${p.accent}`} />
-                    </span>
-                    <h3 className="font-display text-lg font-bold leading-snug text-foreground">{p.title}</h3>
-                  </div>
-                  <p className="mt-3.5 text-sm leading-relaxed text-muted-foreground">{p.desc}</p>
-                  <div className="mt-4 flex flex-wrap gap-1.5">
-                    {p.chips.map((c) => (
-                      <span
-                        key={c}
-                        className={`rounded-full border px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider ${p.chipAccent}`}
-                      >
-                        {c}
-                      </span>
-                    ))}
-                  </div>
-                  <p className="mt-4 font-display text-[11px] font-bold uppercase tracking-[0.25em] text-foreground/20">
-                    0{i + 1} — CarMaxx Standard
-                  </p>
+        {/* Six pillars — even 3×2 grid.
+            NOTE: grid classes live on the StaggerGroup box itself. A display:contents
+            wrapper generates no box, so Framer's whileInView never intersects it and
+            the cards would stay invisible at opacity 0. */}
+        <StaggerGroup className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3" stagger={0.07}>
+          {pillars.map((p, i) => (
+            <StaggerItem key={p.title} className="h-full">
+              <div className="gloss-hover group h-full rounded-3xl border border-white/5 bg-white/[0.03] p-6 transition-all duration-500 hover:-translate-y-1 hover:border-brand/25 sm:p-7">
+                <div className="flex items-center gap-3.5">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-white/10 bg-white/5 transition-colors group-hover:border-brand/40">
+                    <p.icon className={`h-5 w-5 ${p.accent}`} />
+                  </span>
+                  <h3 className="font-display text-lg font-bold leading-snug text-foreground">{p.title}</h3>
                 </div>
-              </StaggerItem>
-            ))}
-          </StaggerGroup>
-        </div>
+                <p className="mt-3.5 text-sm leading-relaxed text-muted-foreground">{p.desc}</p>
+                <div className="mt-4 flex flex-wrap gap-1.5">
+                  {p.chips.map((c) => (
+                    <span
+                      key={c}
+                      className={`rounded-full border px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider ${p.chipAccent}`}
+                    >
+                      {c}
+                    </span>
+                  ))}
+                </div>
+                <p className="mt-4 font-display text-[11px] font-bold uppercase tracking-[0.25em] text-foreground/20">
+                  0{i + 1} — CarMaxx Standard
+                </p>
+              </div>
+            </StaggerItem>
+          ))}
+        </StaggerGroup>
 
         {/* Proof strip — real job photos */}
         <StaggerGroup className="mt-5 grid gap-5 sm:grid-cols-3" stagger={0.1}>
