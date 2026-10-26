@@ -131,3 +131,101 @@ Work Log:
 
 Stage Summary:
 - Site is now 100% REAL media where real media exists: hero = real Garware graphene reel, services = 4 real job photos, gallery = all 12 actual @carmaxxofficial reels (streaming on demand), before/after = illustrative slider + real 55s dent-repair job, reviews = 2 real customer video reviews + Google 4.7★ CTA. Only painting/accessories cards + slider pair remain illustrative (no real equivalents published yet). All 12 real videos total 43MB, loaded only on click. Instagram + Google Maps remain linked as live sources.
+
+---
+Task ID: 11
+Agent: main-agent
+Task: Foundation for multi-page + logo integration + Why CarMaxx optimization (user's new requirements)
+
+Work Log:
+- Analyzed uploaded brand logo upload/carmaxx.jpg (1080x1080 JPG, white bg, blue+red mark, wide aspect)
+- Processed logo via Python: saturation-proportional alpha + white-unblend defringe → clean transparent PNG; quantitative halo test at render scale passed (ring lum 7.0 vs bg 6.87); trimmed to 802x363 → public/brand/logo.png; made src/app/icon.png (512, dark rounded plate), src/app/apple-icon.png (180), public/brand/logo-square-white.png, public/brand/logo-plate-white.jpg; deleted old public/favicon.svg
+- logo.tsx: added BrandLogo component (next/image, real asset); LogoWordmark kept for text contexts
+- site.ts: NAV_LINKS now page routes (/,/services,/our-work,/about,/contact); added HOME_SECTIONS (/#anchors) + LEGAL_LINKS (privacy-policy, terms-and-conditions, refund-and-cancellation, disclaimer)
+- header.tsx: real BrandLogo in header + mobile drawer; Next Link nav with usePathname active state (layoutId dot); Book Now → /#booking (works from any page)
+- footer.tsx: BrandLogo; 5-col grid: Brand | Explore (pages) | On Home (sections) | Services (per-service /services#id links) | Studio; legal links row in bottom bar
+- mobile-bar.tsx: Book → /#booking
+- why-carmaxx.tsx REWRITTEN (user asked to optimize w/ content+images): 6 pillars now with proof chips, 3 real job photo tiles (graphene/dent/interior from Instagram), new "CarMaxx Standard vs roadside wash" comparison table (6 rows, check/X), free-inspection CTA band (Directions + WhatsApp), ambient glows, all Reveal/Stagger motion; VLM verified 8/10, no overflow/overlap
+- New shared components for subpages: page-shell.tsx (PageShell: fixed header + pt-[72px] + mt-auto sticky footer + MobileBar), page-hero.tsx (PageHero), cta-band.tsx (CtaBand), legal-doc.tsx (LegalDoc/LegalSection/LegalList), reel-card.tsx (ReelCard, standalone click-to-play for Our Work page)
+- Prisma: added WorkItem model (title, carModel, service, note, imageUrl, instagramUrl, featured) → db pushed
+- layout.tsx: icons auto from app/icon.png/apple-icon.png; JSON-LD logo → /brand/logo.png
+- sitemap.ts: all 9 public routes added
+- Verified: home 200, logo asset 200, favicon 200, lint clean, dev.log clean; header VLM check passed (logo clean, no halo, nav correct)
+
+Stage Summary:
+- Multi-page foundation ready. Real logo live in header/footer/favicons. Why CarMaxx section fully optimized with content + real images + comparison table. Shared components ready for page builders. WorkItem schema live.
+- NEXT (parallel): 12-a content pages (about/services/our-work/contact), 12-b legal pages, 13 admin panel. DO NOT modify: header.tsx, footer.tsx, logo.tsx, page-shell.tsx, why-carmaxx.tsx, site.ts NAV/HOME_SECTIONS/LEGAL_LINKS (already final).
+
+---
+Task ID: 12-b
+Agent: legal-pages-agent
+Task: Privacy / Terms / Refund / Disclaimer pages
+
+Work Log:
+- Read worklog.md fully + src/lib/site.ts, legal-doc.tsx, page-shell.tsx, cta-band.tsx, page-hero.tsx, reveal.tsx, layout.tsx (metadata template) before writing
+- Created 4 server-component pages (only these files owned): /privacy-policy, /terms-and-conditions, /refund-and-cancellation, /disclaimer
+- Every page: export metadata (title via "| CarMaxx Latur" template, ~150-char description with Latur keyword, canonical SITE.url+path, per-page openGraph) → PageShell → LegalDoc (eyebrow "Legal", business-fact intro) → numbered LegalSection blocks with <p>/LegalList → customized CtaBand close
+- Sections: Privacy 12 (DPDP Act 2023-aware: what/why/storage, WhatsApp-Meta split, no-selling/no-analytics promises, Instagram photo consent+removal, adults-only, access/correction/erasure rights, essential-only storage, retention tied to 10-yr Garware warranty, Changes, Grievance officer); Terms 12 (booking=request vs confirmation, quotes-before-work with real from-prices, Cash/UPI/Card/EMI + GST, owner disclosure duties, Garware e-warranty vs coating warranty split + exclusions, care guide, estimate timelines, rectify-first liability, IP/trademarks, Maharashtra law + CPA 2019, Changes, Contact); Refund 12 (free inspection, full advance refund before work, transparent partial deduction mid-job, rectify-not-refund after completion, free unlimited rescheduling, our-cancel remedies, 7-day workmanship promise, same-method 7-working-day refunds, no-refund cases, CMX-XXXXXX request flow, Changes, Grievance); Disclaimer 9 (informational content, pricing variance incl. Garware Plus/Premium/Titanium, manufacturer warranty split, real-photo honesty + results-vary, third-party links, authorization-not-affiliation, site-use liability, Changes, Grievance)
+- Real facts only from brief + site.ts: ₹19,999 PPF / ₹9,999 ceramic / ₹1,499 PDR from-prices, up to 10-yr e-warranty, up to 5-yr coatings, CMX-XXXXXX refs, +91 99237 51091, care@carmaxx.in, SITE.address.full, hours 10 AM–9 PM all 7 days
+- BUG HUNT: first SSR of each page emitted one React dev warning ("Each child in a list should have a unique key prop"). Isolated empirically (temp minimal privacy page, adding components back): bare <>...</> fragments inside LegalList items={[...]} arrays trigger React 19 key validation. Fixed all fragment array items to <Fragment key="..."> across all 4 pages. Warnings gone (verified via fresh curls + dev.log). Fix documented in agent-ctx for any future LegalList users.
+- Verification: scoped eslint on my 4 files → clean (exit 0); all 4 routes curl → 200 with correct <title>, canonical https://carmaxx.in/{path}, SSR content verified (12/12/12/9 LegalSection headings, "Last updated: October 2026" chip, CtaBand present); dev.log clean after fixes
+
+Stage Summary:
+- 4 legal routes live and linked from footer LEGAL_LINKS + sitemap (already wired in Task 11, no shared files edited)
+- DPDP Act 2023 / CPA 2019 aware, India jurisdiction, plain-English consumer-friendly tone, sequential numbering, Changes + Grievance end sections everywhere
+- Deviation (minor, beneficial): added CtaBand at the bottom of each page (task listed it in mandatory reads; it converts legal traffic and matches sub-page pattern) — noted as the only structural addition
+- Project-wide `bun run lint` shows 3 errors in scripts/vlm-review-12a.cjs — that is 12-a's file, NOT mine; my 4 files lint clean
+- Work record also at /agent-ctx/12-b-legal-pages-agent.md (includes the Fragment-key gotcha for anyone reusing LegalList)
+
+---
+Task ID: 12-a
+Agent: content-pages-agent
+Task: About / Services / Our Work / Contact pages
+
+Work Log:
+- Read worklog.md (all prior entries) + reused existing patterns: PageShell/PageHero/CtaBand/ReelCard/Reveal (Counter, SectionHeading, StaggerGroup/StaggerItem), site.ts exports (SITE/SERVICES/PACKAGES/REELS/waLink), booking.tsx, contact.tsx map iframe, header OpenStatusChip logic, process.tsx pattern, api/bookings/route.ts
+- Built /about: hero (keyword title), story section w/ real storefront (/brand/gmaps-cover.jpg) + real-byd-studio.jpg overlap collage + Marathi quote strip ("कारमैक्स — लातूरचा अधिकृत डिटेलिंग स्टुडिओ"), animated Counter stats row (1800+/650+/4.7★/5+), "What authorization actually means" Garware 3-card explainer, craft section (real-interior-brush.jpg + 3 points), honest timeline strip (2020 → authorization → 1,000th car → today), CtaBand
+- Built /services: hero w/ 6 anchor chips; six alternating image-left/right detail sections (id=ppf/ceramic/graphene/denting/painting/accessories — matches footer links), each w/ Check highlights, priceFrom+duration+warranty chips, "Book this service" → /#booking + service-specific waLink enquiry; PACKAGES section (3 cards, hatchback/sedan/suv price grid, Maxx Shield highlighted, EMI chip); 4-step process strip (Inspection→Quote→Execution→Delivery+walkthrough); 4 service FAQs in shadcn Accordion (incl. honest insurance-claims answer: we assist with claim documentation); CtaBand
+- Built /our-work: force-dynamic server page reads db.workItem.findMany (desc, take 12) in try/catch; "Latest from the studio" section w/ LIVE pulse chip, image cards (imageUrl→next/image; null→branded gradient placeholder w/ CARMAXX mark), service/carModel/note/instagramUrl, graceful empty state ("Fresh jobs land here…"); "Twelve real reels" section = new client component work-grid.tsx: 10 tag-filter chips (All/PPF/Ceramic/Graphene/Denting/Interior/Review/Showcase/Offer/Studio w/ counts) + framer-motion layout+AnimatePresence animated grid of all 12 ReelCards (first 4 eager, MotionConfig reducedMotion="user", aria-live count); before/after teaser (before.jpg/after.jpg → /#results); "Follow the work live" Instagram band; CtaBand
+- Built /contact: 4 contact-method cards (Call tel:, WhatsApp waLink "fastest — replies within minutes", Visit + Get Directions, Instagram DM; accent-colored icon tiles + action buttons); hours section w/ 7-day table + new local client chip studio-status.tsx (copied header OpenStatusChip IST logic); map iframe (same src pattern as home contact.tsx, dark filter classes, address overlay + Get Directions); reused <Booking /> as-is (unmodified, posts /api/bookings, id="booking"); CtaBand
+- Every page: Next.js metadata (title|template → "| CarMaxx Latur", Latur-keyword descriptions, canonical, OG w/ og-card), semantic sections + aria-labels, alt texts, ≥44px touch targets, external links rel="noopener noreferrer", next/image everywhere, sticky footer via PageShell
+- Verification: bun run lint clean; curl 200 for /about /services /our-work /contact (+ home & legal pages unbroken); dev.log clean, Prisma WorkItem query executes; browser (agent-browser) checks — 0 horizontal overflow at 1280px AND 375px on all 4 pages; reel filter interaction tested (Graphene→2 cards, All→12, live count text updates); 22 screenshots VLM-reviewed via z-ai vision — all 8–9/10 premium (two early our-work 0/10 scores were a transient dev-server 404 during the parallel 12-b compile — fresh shots 9/10, route verified 200 repeatedly); remaining VLM notes are viewport crops, the dev-only Next "N" indicator, and the shared MobileBar/header owned by other agents
+
+Stage Summary:
+- Routes built: /about, /services (id anchors match footer), /our-work (dynamic DB-backed + filterable 12 reels), /contact; new files: 4 page.tsx + work-grid.tsx + studio-status.tsx (small client islands, per spec's local-component allowance); NO edits to any locked file (header/footer/logo/page-shell/page-hero/cta-band/reel-card/why-carmaxx/site.ts/layout/page/prisma schema)
+- Deviations: skipped optional /api/contact — the contact page reuses the existing Booking component → /api/bookings (already built, rate-limited, honeypot-protected); our-work uses force-dynamic so admin-published WorkItems appear instantly
+- Task 14 verifier should check: curl 200 × 4 routes; anchor nav (header/footer → /services#ppf etc. — scroll-margin-top 96px global); our-work DB pipeline (add a WorkItem via admin → page updates, no restart); reel filter chips + counts (All 12, Graphene 2, Review 2, Ceramic 2, others 1); booking form present on /contact and posts to /api/bookings; metadata titles/canonicals on all 4; sitemap already contains the routes
+
+---
+Task ID: 13
+Agent: admin-panel-agent + main-agent (verification & completion)
+Task: Mobile-first admin panel — persistent login, bookings manager with WhatsApp buttons, new-booking alarm, PWA, work-item management
+
+Work Log:
+- Admin agent built (hit turn cap at the end; all files were complete — main-agent performed full E2E verification below):
+- src/lib/admin-auth.ts: HMAC-SHA256 signed tokens (Web Crypto), 365-day "all-time login" expiry, cookie cmx_admin (httpOnly) + Bearer fallback, constant-time compares, ADMIN_PASSWORD env w/ default "carmaxx@admin2026", ADMIN_SECRET env w/ derived fallback
+- API routes: POST login (rate-limited, sets cookie + returns token), POST logout, GET session, GET bookings (status/q/since filters), PATCH bookings/[id] (status enum validation), GET stats, work-items GET/POST/DELETE
+- Admin UI src/app/admin/**: standalone app surface (no site header/footer), max-w-md mobile-first, login gate w/ BrandLogo + session-restore, stats chips, search + status filter tabs, booking cards (status badge, ref, time-ago, tel: links), per-booking: "Send on WhatsApp" (owner, full booking message), "Message customer" (wa.me customer), "Call", status chips; bottom tabs Bookings | Our Work; Our Work tab = WorkItem CRUD (appears instantly on /our-work via force-dynamic)
+- Alarm system: 8s polling + visibilitychange poll, cursor persisted in localStorage (no false alarms for pre-existing bookings), WebAudio triple-beep alarm sound (toggle persisted), navigator.vibrate, service-worker system notifications (permission banner "Enable booking alerts"), full-screen red NEW BOOKING alarm sheet w/ details + Send on WhatsApp primary action
+- PWA: /admin-manifest.webmanifest route (name "CarMaxx Admin", start_url /admin, standalone, logo-square-white.png icon) + public/admin-sw.js (no fetch caching) + runtime registration — Chrome "Install page as app" works; APK/iOS wrap-ready
+- MAIN-AGENT E2E VERIFICATION (all passed): login wrong→401/correct→200; session/stats/bookings Bearer→200; since filter→new booking detected (ALARM TRIGGER); PATCH status→200, invalid status→422; work-items create→201→visible on /our-work→delete→removed; browser: login screen VLM production-quality, dashboard VLM 9/10 (all elements), live alarm test — booking created via public API fired full-screen alarm sheet within 10s poll w/ all details + WhatsApp/call buttons, "Send on WhatsApp" href verified = wa.me/919923751091 with complete formatted booking; Our Work tab renders add-form + list; page reload → STILL LOGGED IN (persistent); all 3 test bookings cleaned from DB
+
+Stage Summary:
+- /admin live at 200; admin password default: carmaxx@admin2026 (change via ADMIN_PASSWORD env var; login response flags defaultPassword:true); token auth works via BOTH cookie and Bearer (webview/APK path); alarm flow verified end-to-end including the WhatsApp details requirement
+
+---
+Task ID: 14
+Agent: main-agent
+Task: Final integration verification + cleanup + report
+
+Work Log:
+- Verified all 12 routes 200: / /about /services /our-work /contact /privacy-policy /terms-and-conditions /refund-and-cancellation /disclaimer /admin /sitemap.xml /robots.txt
+- Final booking golden-path smoke: POST /api/bookings → 201, ref CMX-JKF2E7, owner WhatsApp deep link OK → test row cleaned (DB now 0 bookings, 0 work items)
+- bun run lint → clean; dev.log → clean (no errors/warnings)
+- Browser sweep (agent-browser): mobile drawer shows page links (/about /services /our-work /contact); 0px horizontal overflow on /about /services /our-work /contact /privacy-policy at 375px; sticky-footer pattern verified (min-h-screen flex-col + mt-auto, footer pushed naturally on long pages, sticks on short content)
+- VLM final review of 8 page screenshots: 10/10 — About (d+m), Services (m), Our Work (m+d), Contact (m), Privacy (m), Footer (d: brand logo + Explore/On Home/Services/Studio columns + all 4 legal links present)
+- Why CarMaxx optimized section confirmed earlier: pillars + proof chips, 3 real photo tiles, comparison table (green checks / red X), free-inspection CTA band
+- Header/desktop nav has 5 page links w/ animated active dot; real brand logo live in header + footer + favicon (app/icon.png) + apple-icon
+
+Stage Summary:
+- COMPLETE: real logo integrated everywhere; Why CarMaxx fully optimized with content + real images; 4 content pages + 4 legal pages + admin panel live and verified; bookings → admin alarm + WhatsApp details E2E proven; all test data cleaned; lint + dev.log clean

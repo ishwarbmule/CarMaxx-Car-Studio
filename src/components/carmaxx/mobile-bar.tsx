@@ -47,7 +47,7 @@ export function MobileBar() {
                 WhatsApp
               </a>
               <a
-                href="#booking"
+                href="/#booking"
                 className="flex flex-col items-center justify-center gap-1 py-3 text-[11px] font-bold text-white active:opacity-80"
                 aria-label="Book now"
               >

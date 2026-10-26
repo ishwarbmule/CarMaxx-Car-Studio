@@ -70,7 +70,6 @@ export const metadata: Metadata = {
     images: ["/images/og-card.jpg"],
   },
   robots: { index: true, follow: true },
-  icons: { icon: "/favicon.svg" },
 };
 
 /** LocalBusiness schema for local SEO. */
@@ -84,7 +83,7 @@ const localBusinessJsonLd = {
   slogan: SITE.tagline,
   url: SITE.url,
   image: `${SITE.url}/images/og-card.jpg`,
-  logo: `${SITE.url}/favicon.svg`,
+  logo: `${SITE.url}/brand/logo.png`,
   telephone: SITE.phone,
   priceRange: "₹₹",
   currenciesAccepted: "INR",

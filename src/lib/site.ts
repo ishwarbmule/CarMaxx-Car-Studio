@@ -460,12 +460,30 @@ export function waLink(message: string): string {
   return `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(message)}`;
 }
 
+/** Primary site navigation — real pages (multi-page architecture). */
 export const NAV_LINKS = [
-  { href: "#services", label: "Services" },
-  { href: "#why-carmaxx", label: "Why CarMaxx" },
-  { href: "#results", label: "Results" },
-  { href: "#pricing", label: "Pricing" },
-  { href: "#gallery", label: "Gallery" },
-  { href: "#reviews", label: "Reviews" },
-  { href: "#faq", label: "FAQ" },
+  { href: "/", label: "Home" },
+  { href: "/services", label: "Services" },
+  { href: "/our-work", label: "Our Work" },
+  { href: "/about", label: "About" },
+  { href: "/contact", label: "Contact" },
+] as const;
+
+/** One-page section anchors on the home page (used in footer + home contexts). */
+export const HOME_SECTIONS = [
+  { href: "/#services", label: "Services" },
+  { href: "/#why-carmaxx", label: "Why CarMaxx" },
+  { href: "/#results", label: "Before & After" },
+  { href: "/#pricing", label: "Pricing" },
+  { href: "/#gallery", label: "Gallery" },
+  { href: "/#reviews", label: "Reviews" },
+  { href: "/#faq", label: "FAQ" },
+] as const;
+
+/** Legal pages required for an Indian detailing services business. */
+export const LEGAL_LINKS = [
+  { href: "/privacy-policy", label: "Privacy Policy" },
+  { href: "/terms-and-conditions", label: "Terms & Conditions" },
+  { href: "/refund-and-cancellation", label: "Refund & Cancellation" },
+  { href: "/disclaimer", label: "Disclaimer" },
 ] as const;

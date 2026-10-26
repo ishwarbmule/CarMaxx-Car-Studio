@@ -1,8 +1,16 @@
 "use client";
 
+import Link from "next/link";
 import { ShieldCheck } from "lucide-react";
-import { LogoWordmark } from "./logo";
-import { NAV_LINKS, SERVICES, SITE, waLink } from "@/lib/site";
+import { BrandLogo } from "./logo";
+import {
+  NAV_LINKS,
+  HOME_SECTIONS,
+  LEGAL_LINKS,
+  SERVICES,
+  SITE,
+  waLink,
+} from "@/lib/site";
 
 export function Footer() {
   const year = new Date().getFullYear();
@@ -20,10 +28,12 @@ export function Footer() {
       </div>
 
       <div className="relative mx-auto max-w-7xl px-4 pb-10 pt-16 sm:px-6 lg:px-8">
-        <div className="grid gap-12 lg:grid-cols-[1.3fr_0.8fr_0.9fr_1fr]">
+        <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-[1.35fr_0.9fr_0.9fr_0.9fr_1fr]">
           {/* Brand */}
           <div>
-            <LogoWordmark />
+            <Link href="/" aria-label="CarMaxx — home">
+              <BrandLogo className="h-11 w-auto sm:h-12" />
+            </Link>
             <p className="mt-5 max-w-xs text-sm leading-relaxed text-muted-foreground">
               {SITE.positioning}. PPF, ceramic &amp; graphene coatings, denting, painting and accessories —
               engineered for cars that deserve better than a roadside wash.
@@ -37,22 +47,36 @@ export function Footer() {
             </p>
           </div>
 
-          {/* Explore */}
-          <nav aria-label="Footer navigation">
+          {/* Explore — site pages */}
+          <nav aria-label="Site pages">
             <h3 className="text-[11px] font-bold uppercase tracking-[0.25em] text-muted-foreground">Explore</h3>
             <ul className="mt-5 space-y-3">
               {NAV_LINKS.map((l) => (
+                <li key={l.href}>
+                  <Link href={l.href} className="text-sm text-foreground/75 transition-colors hover:text-[#7FB0FF]">
+                    {l.label}
+                  </Link>
+                </li>
+              ))}
+              <li>
+                <a href="/#booking" className="text-sm text-foreground/75 transition-colors hover:text-[#7FB0FF]">
+                  Book a Service
+                </a>
+              </li>
+            </ul>
+          </nav>
+
+          {/* Home sections */}
+          <nav aria-label="Home page sections">
+            <h3 className="text-[11px] font-bold uppercase tracking-[0.25em] text-muted-foreground">On Home</h3>
+            <ul className="mt-5 space-y-3">
+              {HOME_SECTIONS.map((l) => (
                 <li key={l.href}>
                   <a href={l.href} className="text-sm text-foreground/75 transition-colors hover:text-[#7FB0FF]">
                     {l.label}
                   </a>
                 </li>
               ))}
-              <li>
-                <a href="#booking" className="text-sm text-foreground/75 transition-colors hover:text-[#7FB0FF]">
-                  Book a Service
-                </a>
-              </li>
             </ul>
           </nav>
 
@@ -62,9 +86,9 @@ export function Footer() {
             <ul className="mt-5 space-y-3">
               {SERVICES.map((s) => (
                 <li key={s.id}>
-                  <a href="#services" className="text-sm text-foreground/75 transition-colors hover:text-[#7FB0FF]">
+                  <Link href={`/services#${s.id}`} className="text-sm text-foreground/75 transition-colors hover:text-[#7FB0FF]">
                     {s.name}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -130,13 +154,21 @@ export function Footer() {
 
         <div className="gloss-line mt-14 w-full opacity-60" />
 
-        <div className="mt-6 flex flex-col items-center justify-between gap-3 text-center sm:flex-row sm:text-left">
+        <div className="mt-6 flex flex-col items-center justify-between gap-4 text-center sm:flex-row sm:text-left">
           <p className="text-xs text-muted-foreground">
             © {year} {SITE.name} · {SITE.address.city}, {SITE.address.state}. All rights reserved.
           </p>
-          <p className="text-[11px] text-muted-foreground/70">
-            We use your details only to respond to your booking — nothing else, ever.
-          </p>
+          <nav aria-label="Legal" className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5">
+            {LEGAL_LINKS.map((l) => (
+              <Link
+                key={l.href}
+                href={l.href}
+                className="text-[11px] text-muted-foreground/80 transition-colors hover:text-[#7FB0FF]"
+              >
+                {l.label}
+              </Link>
+            ))}
+          </nav>
           <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
             <span className="font-display text-sm font-bold">
               <span className="text-[#2E7DFF]">CAR</span>

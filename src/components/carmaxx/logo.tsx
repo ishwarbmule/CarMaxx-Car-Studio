@@ -1,4 +1,30 @@
+import Image from "next/image";
 import { cn } from "@/lib/utils";
+
+/**
+ * The official CarMaxx brand logo — the real uploaded brand asset
+ * (transparent background, defringed for the dark theme).
+ * Source: public/brand/logo.png (802×363).
+ */
+export function BrandLogo({
+  className,
+  priority = false,
+}: {
+  className?: string;
+  priority?: boolean;
+}) {
+  return (
+    <Image
+      src="/brand/logo.png"
+      alt="CarMaxx logo"
+      width={802}
+      height={363}
+      priority={priority}
+      draggable={false}
+      className={cn("h-9 w-auto select-none", className)}
+    />
+  );
+}
 
 /**
  * CarMaxx wordmark — recreates storefront signage:

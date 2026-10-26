@@ -1,9 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { motion, AnimatePresence, useScroll, useMotionValueEvent } from "framer-motion";
 import { Menu, X, Phone, CalendarCheck, MapPin, Star } from "lucide-react";
-import { LogoWordmark } from "./logo";
+import { BrandLogo } from "./logo";
 import { NAV_LINKS, SITE, waLink } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -49,7 +51,11 @@ function OpenStatusChip({ className }: { className?: string }) {
 export function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const pathname = usePathname();
   const { scrollY } = useScroll();
+
+  const isActive = (href: string) =>
+    href === "/" ? pathname === "/" : pathname.startsWith(href);
 
   useMotionValueEvent(scrollY, "change", (v) => setScrolled(v > 24));
 
@@ -81,20 +87,34 @@ export function Header() {
         )}
       >
         <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-          <a href="#top" aria-label="CarMaxx home" className="shrink-0">
-            <LogoWordmark size="sm" showTagline={false} />
-          </a>
+          <Link href="/" aria-label="CarMaxx — home" className="shrink-0">
+            <BrandLogo priority className="h-9 w-auto sm:h-10" />
+          </Link>
 
           <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary">
-            {NAV_LINKS.map((l) => (
-              <a
-                key={l.href}
-                href={l.href}
-                className="rounded-full px-3.5 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-white/5 hover:text-foreground"
-              >
-                {l.label}
-              </a>
-            ))}
+            {NAV_LINKS.map((l) => {
+              const active = isActive(l.href);
+              return (
+                <Link
+                  key={l.href}
+                  href={l.href}
+                  aria-current={active ? "page" : undefined}
+                  className={cn(
+                    "relative rounded-full px-3.5 py-2 text-sm font-medium transition-colors hover:bg-white/5 hover:text-foreground",
+                    active ? "text-foreground" : "text-muted-foreground"
+                  )}
+                >
+                  {l.label}
+                  {active && (
+                    <motion.span
+                      layoutId="nav-active-dot"
+                      className="absolute inset-x-1/2 bottom-0.5 h-1 w-1 -translate-x-1/2 rounded-full brand-gradient"
+                      aria-hidden="true"
+                    />
+                  )}
+                </Link>
+              );
+            })}
           </nav>
 
           <div className="flex items-center gap-2.5">
@@ -111,7 +131,7 @@ export function Header() {
               asChild
               className="hidden rounded-full brand-gradient px-5 py-2.5 text-sm font-bold text-white shadow-[0_0_24px_rgba(46,125,255,0.35)] transition-transform hover:scale-[1.03] md:inline-flex"
             >
-              <a href="#booking">
+              <a href="/#booking">
                 <CalendarCheck className="h-4 w-4" />
                 Book Now
               </a>
@@ -148,7 +168,7 @@ export function Header() {
               aria-label="Mobile navigation"
             >
               <div className="flex items-center justify-between border-b border-white/5 px-5 py-4">
-                <LogoWordmark size="sm" showTagline={false} />
+                <BrandLogo className="h-8 w-auto" />
                 <button
                   className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/10"
                   onClick={() => setMenuOpen(false)}
@@ -158,20 +178,30 @@ export function Header() {
                 </button>
               </div>
               <nav className="flex-1 overflow-y-auto px-4 py-6" aria-label="Mobile">
-                {NAV_LINKS.map((l, i) => (
-                  <motion.a
-                    key={l.href}
-                    href={l.href}
-                    onClick={() => setMenuOpen(false)}
-                    initial={{ opacity: 0, x: 24 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 0.05 + i * 0.05 }}
-                    className="flex items-center justify-between border-b border-white/5 py-4 text-lg font-medium text-foreground/90 transition-colors hover:text-[#7FB0FF]"
-                  >
-                    {l.label}
-                    <span className="text-xs text-muted-foreground">0{i + 1}</span>
-                  </motion.a>
-                ))}
+                {NAV_LINKS.map((l, i) => {
+                  const active = isActive(l.href);
+                  return (
+                    <motion.div
+                      key={l.href}
+                      initial={{ opacity: 0, x: 24 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: 0.05 + i * 0.05 }}
+                    >
+                      <Link
+                        href={l.href}
+                        onClick={() => setMenuOpen(false)}
+                        aria-current={active ? "page" : undefined}
+                        className={cn(
+                          "flex items-center justify-between border-b border-white/5 py-4 text-lg font-medium transition-colors hover:text-[#7FB0FF]",
+                          active ? "text-[#7FB0FF]" : "text-foreground/90"
+                        )}
+                      >
+                        {l.label}
+                        <span className="text-xs text-muted-foreground">0{i + 1}</span>
+                      </Link>
+                    </motion.div>
+                  );
+                })}
               </nav>
               <div className="space-y-3 border-t border-white/5 px-5 py-5">
                 <OpenStatusChip />
@@ -190,7 +220,7 @@ export function Header() {
                   WhatsApp Us
                 </a>
                 <a
-                  href="#booking"
+                  href="/#booking"
                   onClick={() => setMenuOpen(false)}
                   className="flex items-center justify-center gap-2 rounded-full brand-gradient px-5 py-3 text-sm font-bold text-white"
                 >

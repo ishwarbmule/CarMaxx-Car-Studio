@@ -44,3 +44,19 @@ model Testimonial {
   featured  Boolean  @default(false)
   createdAt DateTime @default(now())
 }
+
+/// Studio work items published on the Our Work page via the admin panel.
+/// New jobs added in admin appear on the site immediately.
+model WorkItem {
+  id           String   @id @default(cuid())
+  title        String
+  carModel     String?
+  service      String   @default("Other") // PPF | Ceramic | Graphene | Denting | Painting | Interior | Accessories | Other
+  note         String?
+  imageUrl     String?
+  instagramUrl String?
+  featured     Boolean  @default(false)
+  createdAt    DateTime @default(now())
+
+  @@index([createdAt])
+}
