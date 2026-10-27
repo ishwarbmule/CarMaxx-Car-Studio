@@ -264,3 +264,20 @@ Work Log:
 
 Stage Summary:
 - DONE: Why CarMaxx empty space resolved — the 6 pillar cards (Garware-Authorized Studio, Digital e-Warranty, Transparent Pricing, Studio-Grade Environment, Trained Technicians, 4.7★ Customer Trust) now stagger-reveal visibly between the heading and the proof shots; all page navigations now start at the top (hash links still land precisely on their targets)
+
+---
+Task ID: 17
+Agent: main-agent
+Task: Hero section — CTA buttons get hidden behind the next section when scrolling down; resolve
+
+Work Log:
+- Reproduced in browser: hero content parallax was percentage-based (contentY 0%→60% of the tall content block) with fade completing only at 75% scroll progress. On mobile the content lagged downward so hard that TrustBar's solid bg caught and visibly swallowed the buttons while still ~40% opaque (measured: btn bottom 478 vs TrustBar top 299 at 65% progress)
+- Fixed hero.tsx parallax: contentY switched from %-of-content to fixed 160px drift over full hero scroll — device-independent, geometrically cannot lose the race with the section's bottom edge on any viewport
+- Fade now completes at 50% progress (was 75%) so the content fully dissolves before the next section arrives
+- Scroll cue: wrapped in a motion.div that fades with the same transform — chevron no longer gets lapped by the rising TrustBar either; kept the anchor's own entrance animation; no aria-hidden on the focusable wrapper (a11y)
+- Verified mobile 390×844 sweep at p=0.15/0.3/0.45/0.6/0.75/0.9: buttons either fully faded or 90-250px above the section edge at every point (opacities 0.7→0.4→0.1→0→0→0)
+- Verified desktop 1280×720: initial opacity 1; at scroll 300 buttons fading (0.22) with 91px clearance; cue fades in sync
+- Regression: cue click glides to #services landing exactly 96px; #booking anchor lands 96px; lint clean; 0 console errors; dev.log clean
+
+Stage Summary:
+- DONE: hero CTAs now exit cleanly — fixed-pixel parallax + earlier fade means the buttons visibly dissolve with the hero instead of sinking behind the TrustBar; scroll cue also fades out on scroll

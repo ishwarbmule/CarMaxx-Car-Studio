@@ -11,8 +11,14 @@ export function Hero() {
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const videoY = useTransform(scrollYProgress, [0, 1], ["0%", "22%"]);
-  const contentY = useTransform(scrollYProgress, [0, 1], ["0%", "60%"]);
-  const fade = useTransform(scrollYProgress, [0, 0.75], [1, 0]);
+  // Fixed-pixel drift (NOT %-of-content): a percentage of a tall content block
+  // lags so far down on mobile that the next section's solid background visibly
+  // swallows the CTA buttons before they fade. 160px drift can never lose the
+  // race with the section's bottom edge on any viewport.
+  const contentY = useTransform(scrollYProgress, [0, 1], [0, 160]);
+  // Dissolve fully by half-progress so nothing is still visibly sinking
+  // when the TrustBar slides up over the hero.
+  const fade = useTransform(scrollYProgress, [0, 0.5], [1, 0]);
 
   return (
     <section
@@ -151,20 +157,26 @@ export function Hero() {
         </div>
       </motion.div>
 
-      {/* Scroll cue */}
-      <motion.a
-        href="#services"
-        aria-label="Scroll to services"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.6 }}
-        className="absolute bottom-8 left-1/2 z-10 hidden -translate-x-1/2 flex-col items-center gap-2 text-muted-foreground sm:flex [@media(max-height:760px)]:hidden"
+      {/* Scroll cue — wrapper fades with scroll so the chevron is never
+          lapped by the next section either (anchor keeps its own entrance) */}
+      <motion.div
+        style={{ opacity: fade }}
+        className="absolute bottom-8 left-1/2 z-10 hidden -translate-x-1/2 sm:block [@media(max-height:760px)]:hidden"
       >
-        <span className="text-[10px] font-semibold uppercase tracking-[0.3em]">Scroll</span>
-        <motion.span animate={{ y: [0, 7, 0] }} transition={{ repeat: Infinity, duration: 1.6, ease: "easeInOut" }}>
-          <ChevronDown className="h-4 w-4" />
-        </motion.span>
-      </motion.a>
+        <motion.a
+          href="#services"
+          aria-label="Scroll to services"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 1.6 }}
+          className="flex flex-col items-center gap-2 text-muted-foreground"
+        >
+          <span className="text-[10px] font-semibold uppercase tracking-[0.3em]">Scroll</span>
+          <motion.span animate={{ y: [0, 7, 0] }} transition={{ repeat: Infinity, duration: 1.6, ease: "easeInOut" }}>
+            <ChevronDown className="h-4 w-4" />
+          </motion.span>
+        </motion.a>
+      </motion.div>
     </section>
   );
 }
