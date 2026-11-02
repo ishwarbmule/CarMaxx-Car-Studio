@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  @page { size: 794px 1123px; margin: 0; }
+  :root {
+    /* Cascade palette (auto-generated, seed 25) */
+    --page-bg: #eff0f0;
+    --header-fill: #486776;
+    --border: #c1cfd5;
+    --accent: #2b7ea8;
+    --accent-secondary: #ce4058;
+    --text-primary: #171819;
+    --text-muted: #848a8d;
+    --c-bg: #eff0f0;
+    --c-accent: #2b7ea8;
+    --c-text: #171819;
+    --c-muted: #848a8d;
+    --c-mid: #486776;
+    --c-surface: #e8eaeb;
+  }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--c-bg);
+  }
+  .cover {
+    position: relative;
+    width: 794px;
+    height: 1123px;
+    background: var(--c-bg);
+    border: none;
+    outline: none;
+    box-shadow: none;
+    font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+  }
+  /* ── Layer 1: background grid (2% opacity) ── */
+  .layer-1 {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    z-index: 1;
+  }
+  .layer-1 .grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(to right, rgba(43, 126, 168, 0.05) 0.5px, transparent 0.5px),
+      linear-gradient(to bottom, rgba(43, 126, 168, 0.05) 0.5px, transparent 0.5px);
+    background-size: 66px 66px;
+  }
+  /* ── Layer 2: structure — ultra-thick left anchor line ── */
+  .layer-2 {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+  }
+  .layer-2 .anchor-line {
+    position: absolute;
+    left: 95px;
+    top: 112px;
+    bottom: 112px;
+    width: 8px;
+    background: var(--c-accent);
+  }
+  /* ── Layer 3: content ── */
+  .layer-3 {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+  }
+  .kicker {
+    position: absolute;
+    left: 143px;
+    top: 168px;
+    font-size: 20px;
+    font-weight: 500;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--c-text);
+    opacity: 0.6;
+  }
+  .hero {
+    position: absolute;
+    left: 143px;
+    top: 300px;
+    max-width: 560px;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 62px;
+    font-weight: 900;
+    line-height: 1.15;
+    color: var(--c-text);
+  }
+  .summary {
+    position: absolute;
+    left: 143px;
+    top: 562px;
+    max-width: 460px;
+    font-size: 17px;
+    font-weight: 400;
+    line-height: 1.65;
+    color: var(--c-text);
+    opacity: 0.85;
+  }
+  .meta {
+    position: absolute;
+    left: 143px;
+    top: 842px;
+    font-size: 18px;
+    line-height: 1.9;
+    color: var(--c-text);
+  }
+  .meta .label {
+    display: inline-block;
+    min-width: 170px;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--c-muted);
+  }
+  .meta .price {
+    font-weight: 800;
+    color: var(--c-accent);
+  }
+  .footer {
+    position: absolute;
+    left: 143px;
+    bottom: 64px;
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--c-text);
+    opacity: 0.55;
+  }
+</style>
+</head>
+<body>
+<div class="cover">
+  <div class="layer-1"><div class="grid"></div></div>
+  <div class="layer-2"><div class="anchor-line"></div></div>
+  <div class="layer-3">
+    <div class="kicker">Website Development Proposal</div>
+    <div class="hero">CarMaxx<br>Car Detailing Studio</div>
+    <div class="summary">
+      A complete, mobile-first digital storefront for Latur&rsquo;s Garware-authorized
+      detailing studio &mdash; online booking with instant WhatsApp alerts to the owner,
+      a mobile admin app for every booking, and a live portfolio that updates itself
+      with every new car. Designed premium, to match the work.
+    </div>
+    <div class="meta">
+      <div><span class="label">Prepared for</span> CarMaxx Car Detailing Studio, Latur</div>
+      <div><span class="label">Investment</span> <span class="price">&#8377;25,000</span> &nbsp;(one-time, all-inclusive)</div>
+      <div><span class="label">Issued</span> November 2026 &nbsp;&middot;&nbsp; Valid 30 days</div>
+    </div>
+    <div class="footer">Gloss Beyond Limits &middot; Latur, Maharashtra</div>
+  </div>
+</div>
+</body>
+</html>
