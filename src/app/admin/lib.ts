@@ -58,6 +58,37 @@ export interface AdminStats {
   total: number;
 }
 
+/* ------------------------- website management (live-edit) ------------------------- */
+
+/** localStorage flag that arms the visual editor overlay on public site pages. */
+export const LIVE_KEY = "cmx_live_edit";
+
+export type LiveChangeType = "text" | "duplicate" | "delete" | "attr";
+export type LiveChangeStatus = "pending" | "applied" | "resolved";
+
+/** One row of the visual-edit queue / history (serialized from the API). */
+export interface LiveChangeRow {
+  id: string;
+  type: LiveChangeType;
+  status: LiveChangeStatus;
+  page: string | null;
+  oldText: string | null;
+  newText: string | null;
+  file: string | null;
+  line: number | null;
+  reason: string | null;
+  candidates: string[];
+  hint: string | null;
+  tag: string | null;
+  text: string | null;
+  selector: string | null;
+  parentText: string[];
+  attrName: string | null;
+  attrValue: string | null;
+  createdAt: string;
+  resolvedAt: string | null;
+}
+
 export const WORK_SERVICES = [
   "PPF",
   "Ceramic",

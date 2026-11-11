@@ -172,6 +172,14 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
         />
+        {/* Website Management: loads the visual live-edit overlay on public pages
+            when an armed admin session exists (flag + token in localStorage). */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "(function(){try{if(location.pathname.indexOf('/admin')===0)return;if(localStorage.getItem('cmx_live_edit')!=='1')return;if(!localStorage.getItem('cmx_admin_token')){localStorage.removeItem('cmx_live_edit');return;}var s=document.createElement('script');s.src='/live-edit/client.js';document.head.appendChild(s);}catch(e){}})();",
+          }}
+        />
         <SmoothScroll />
         {children}
         <Toaster />

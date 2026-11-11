@@ -60,3 +60,33 @@ model WorkItem {
 
   @@index([createdAt])
 }
+
+/// Visual live-edit changes (Website Management section in the admin panel).
+/// Applied text edits double as history; pending rows are the structural queue
+/// (duplicate / delete / attr) that the admin resolves or auto-applies.
+model LiveEditChange {
+  id         String    @id @default(cuid())
+  type       String // text | duplicate | delete | attr
+  status     String // pending | applied | resolved
+  page       String?
+  // text edits
+  oldText    String?
+  newText    String?
+  file       String?
+  line       Int?
+  reason     String? // notfound | ambiguous | last auto-apply error
+  candidates String? // JSON string[] of "file:line" hints for ambiguous text
+  hint       String? // human guidance (e.g. DB-backed content)
+  // structural ops
+  tag        String?
+  text       String?
+  selector   String?
+  html       String?
+  parentText String? // JSON string[] of sibling texts
+  attrName   String?
+  attrValue  String?
+  createdAt  DateTime  @default(now())
+  resolvedAt DateTime?
+
+  @@index([status, createdAt])
+}

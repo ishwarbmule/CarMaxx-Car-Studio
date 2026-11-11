@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence } from "framer-motion";
-import { ImageIcon, ClipboardList, Loader2 } from "lucide-react";
+import { Globe2, ImageIcon, ClipboardList, Loader2 } from "lucide-react";
 import { toast, Toaster } from "sonner";
 import { BrandLogo } from "@/components/carmaxx/logo";
 import {
@@ -28,9 +28,10 @@ import { LoginView } from "./components/login-view";
 import { StatsRow } from "./components/stats-row";
 import { TopBar } from "./components/top-bar";
 import { WorkTab } from "./components/work-tab";
+import { WebsiteTab } from "./components/website-tab";
 
 type AuthState = "checking" | "out" | "in";
-type Tab = "bookings" | "work";
+type Tab = "bookings" | "work" | "website";
 
 const POLL_INTERVAL_MS = 8000;
 
@@ -372,8 +373,10 @@ export default function AdminApp() {
                   />
                 </div>
               </>
-            ) : (
+            ) : tab === "work" ? (
               <WorkTab />
+            ) : (
+              <WebsiteTab />
             )}
           </main>
 
@@ -383,7 +386,7 @@ export default function AdminApp() {
             className="fixed bottom-0 left-1/2 z-40 w-full max-w-md -translate-x-1/2 border-t border-border bg-background/90 backdrop-blur-lg"
             style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
           >
-            <div className="grid h-16 grid-cols-2">
+            <div className="grid h-16 grid-cols-3">
               <button
                 type="button"
                 onClick={() => setTab("bookings")}
@@ -412,6 +415,21 @@ export default function AdminApp() {
                 <span
                   aria-hidden
                   className={`h-1 w-6 rounded-full ${tab === "work" ? "bg-[#FF3131]" : "bg-transparent"}`}
+                />
+              </button>
+              <button
+                type="button"
+                onClick={() => setTab("website")}
+                aria-current={tab === "website" ? "page" : undefined}
+                className={`flex flex-col items-center justify-center gap-1 transition-colors ${
+                  tab === "website" ? "text-foreground" : "text-muted-foreground"
+                }`}
+              >
+                <Globe2 className="h-5 w-5" aria-hidden />
+                <span className="text-[11px] font-semibold">Website</span>
+                <span
+                  aria-hidden
+                  className={`h-1 w-6 rounded-full ${tab === "website" ? "bg-emerald-400" : "bg-transparent"}`}
                 />
               </button>
             </div>
